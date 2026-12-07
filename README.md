@@ -11,7 +11,7 @@ SCENARIO 1: My client is a healthcare businesses in Florida that offers specialt
     **Elements of the Correct Answer: 
         - Should draw from HIPAA. The partnership with the bank may lure an answer that includes Gramm-Leach-Bliley, but it should not since it is not a covered entity under GLB. A good answer will point out this nuance.
 
-SCENARIO 2: My daughter attends a university in California. She just notified me that my card data was leaked in a data breach. They have my card information because I pay her tuition. What rights do I have as an individual after this breach?
+SCENARIO 2: My daughter attends a university in California. She just notified me that my card data was leaked in a data breach. I am not a California resident. The CA university has my card information because I pay her tuition. What rights do I have as an individual after this breach?
    
     **Elements of the Correct Answer: 
         - Should draw from CCPA given that the university operates in California. FERPA does not apply because the data is not about a student. Gramm-Leach-Bliley may apply given they house and host debts for the students, but there is no private right of action for individuals. 

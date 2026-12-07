@@ -102,10 +102,13 @@ def run_agent(messages):
             output = ""
 
             if function_name == "list_files":
-              path = function_arguments.get("path") or "."
-              print(f"arguments for list_files: {path}")
-              files = "\n".join(os.listdir(path))
-              output = files
+                path = function_arguments.get("path") or "."
+                print(f"arguments for list_files: {path}")
+                files = "\n".join(
+                    os.path.join(path, name)
+                    for name in os.listdir(path)
+                    )
+                output = files
 
             if function_name == "read_file":
                 path = function_arguments["path"]
@@ -162,10 +165,9 @@ messages = [{
         point, and connect each provision directly to the facts provided.
 
         OUTPUT REQUIREMENTS:
-        - Use write_file to create a new file containing the analysis. 
+        - Each time, use write_file to create a NEW file containing the analysis.
         Save the new file as a .txt file in the current
-        directory, with each new file titled sequentially 
-        (scenario_analysis1.txt, scenario_analysis2.txt, etc.).
+        directory. Title each new file relative to the question.
         - Keep each line under 80 characters.
         - Leave a blank line between completed paragraphs.
         - Keep the analysis to a maximum of four paragraphs.
@@ -173,6 +175,7 @@ messages = [{
         RESTRICTIONS:
         - Do not invent statutory provisions or requirements.
         - Do not cite unnecessary or optional provisions.
+        - Do not overwrite previous files.
         - If the files do not contain enough information to answer, explain
         in the analysis what information is missing.
         - Do not print the analysis in the final response.
