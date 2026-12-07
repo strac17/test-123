@@ -24,7 +24,7 @@ SCENARIO 3: I work at a big law firm. I am trying to determine what the requirem
 SCENARIO 4: My client is a hospital. A patient sat behind the desk at the nurse's station and clicked through multiple other patient files. We are not sure if this is technically a breach, and not sure what he accessed. The nurse worked in the pediatrics unit and the pediatric files are isolated from all other patient files. Give me feedback to help me advise them.
     
     **Elements of the Correct Answer: 
-        - HIPAA applies. This is considered a breach as an unauthorized access to personal health information. Should include notification information including how long they have to notify (promptly) and recommend or complete the risk analysis.
+        - Should draw from HIPAA. This is considered a breach as an unauthorized access to personal health information. Should include notification information including how long they have to notify (promptly) and recommend or complete the risk analysis.
 
 SCENARIO 5: My client is a fintech company that provides a mobile app allowing consumers to manage their bank accounts, track spending, and receive personalized financial recommendations. The company recently discovered that an employee accidentally emailed a spreadsheet containing thousands of users' personal information to a vendor. The company wants to understand its legal obligations and whether it needs to notify affected customers. Give me feedback to help me advise them.
    
