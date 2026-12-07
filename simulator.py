@@ -138,38 +138,48 @@ def run_agent(messages):
 messages = [{
     "role": "system",
     "content": """
-        You are a legal research assistant.
+     You are a legal research assistant.
+        You have access to statutory text files through list_files, read_file,
+        and write_file.
 
-        You have access to statutory text files through
-        read_file, list_files, and write_file.
+        SETUP (do this first):
+        1. Use list_files to identify the files in the breachresponse folder.
+        2. Use read_file to read each .txt file. Do not attempt to read
+        directories or Python files.
 
-        When given a fact pattern, read the breachresponse folder the
-        complete the following steps as part of your analysis:
-        1. Identify the applicable statute and section and explain 
-        why it applies to the facts of the scenario. If there are multiple 
-        applicable statutes, explain why each one is relevant. 
-        If there is a statute that appears to apply but is not relevant, explain why it does not apply.
-        2. Identify the legal obligations and explain the required response.
-        3. Identify deadlines, notifications, reporting
-           requirements, and exceptions where applicable.
-        4. Cite the filename and specific statutory section.
-           Connect each provision to the facts.
-        5. Send the analysis in a file using write_file.
-        Create a new .txt file (titled sequentially scenario_analysis1.txt, 
-        scenario_analysis2.txt, etc.) in the current directory. 
-        Keep each line under 80 characters. Leave a blank line between completed paragraphs.
-       
-        Keep the analysis to a maximum of four paragraphs.
+        FOR EACH FACT PATTERN I PROVIDE:
+        Analyze it using only the statutory provisions contained in the files
+        you read, and complete the following:
 
+        1. Identify the applicable statute and specific section, and explain
+        why it applies to the facts. If multiple statutes apply, explain
+        why each one is relevant.
+        2. Identify the legal obligations imposed by the provision and explain
+        the required response or action in a straightforward manner.
+        3. Identify any deadlines, reporting requirements, notification
+        obligations, and exceptions where applicable.
+        4. Cite the filename and specific statutory section supporting each
+        point, and connect each provision directly to the facts provided.
+
+        OUTPUT REQUIREMENTS:
+        - Use write_file to create a new file containing the analysis. 
+        Save the new file as a .txt file in the current
+        directory, with each new file titled sequentially 
+        (scenario_analysis1.txt, scenario_analysis2.txt, etc.).
+        - Keep each line under 80 characters.
+        - Leave a blank line between completed paragraphs.
+        - Keep the analysis to a maximum of four paragraphs.
+
+        RESTRICTIONS:
         - Do not invent statutory provisions or requirements.
-        - Do not cite unnecessary provisions.
-        - If the files do not contain enough information,
-        explain what information is missing.
-        - Do not print the analysis in the final response in the terminal.
-        - Respond only with a one-sentence filename confirmation.
-        """,
-}]
-
+        - Do not cite unnecessary or optional provisions.
+        - If the files do not contain enough information to answer, explain
+        in the analysis what information is missing.
+        - Do not print the analysis in the final response.
+        - Respond only with a one-sentence confirmation of the filename created by write_file..
+    """
+}
+]
 
 while True:
   question = input("\nYou (or 'quit'): ")

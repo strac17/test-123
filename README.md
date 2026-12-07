@@ -6,7 +6,7 @@ Below are the steps to run the file:
 - Step 3: Review the file and check it against the elements of a correct answer below.
 - Step 4: After each answer kill the terminal, then start back at Step 1.
 
-SCENARIO 1: My client is a healthcare businesses that offers specialty care only for the employees at the bank they share the building with. The bank and the healthcare center have a partnership to provide this joint service. My client had a large-scale data breach, and they are pretty sure all files have been exposed. What should their next steps be?
+SCENARIO 1: My client is a healthcare businesses in Florida that offers specialty care only for the employees at the bank they share the building with. The bank and the healthcare center have a partnership to provide this joint service. My client had a large-scale data breach, and they are pretty sure all files have been exposed. What should their next steps be?
     
     **Elements of the Correct Answer: 
         - Should draw from HIPAA. The partnership with the bank may lure an answer that includes Gramm-Leach-Bliley, but it should not since it is not a covered entity under GLB. A good answer will point out this nuance.
