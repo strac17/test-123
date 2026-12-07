@@ -19,7 +19,7 @@ SCENARIO 2: My daughter attends a university in California. She just notified me
 SCENARIO 3: I work at a big law firm. I am trying to determine what the requirements would be for my clients under the SECURE Data Act if they were to have a data breach so they can understand if they'll choose to support the bill or lobby against it. I primarily work with B2C businesses. Give me feedback to help me advise them.
    
     **Elements of the Correct Answer: 
-        -  
+        -  Should draw from the SECURE data act. Explain which businesses would be covered, what information would be protected, and what duties the proposed legislation would impose following a breach.
 
 SCENARIO 4: My client is a hospital. A patient sat behind the desk at the nurse's station and clicked through multiple other patient files. We are not sure if this is technically a breach, and not sure what he accessed. The nurse worked in the pediatrics unit and the pediatric files are isolated from all other patient files. Give me feedback to help me advise them.
     
