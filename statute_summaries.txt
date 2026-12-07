@@ -1,0 +1,19 @@
+Parent_Guide_to_Data_Breach.txt: Provides FERPA overview; FERPA does not mandate breach notice but requires record keeping and allows voluntary notification. Advises parents on steps after breach and complaint filing (180 days).
+
+ccpa_statute.txt: California Consumer Privacy Act (CCPA) sections 1798.100‑1798.150. Requires businesses to disclose data practices, provide rights to delete, correct, access, opt‑out of sale, limit sensitive data use, and notify breaches. Mandates reasonable security and 45‑day response to verifiable requests; 30‑day breach notice to consumers.
+
+45_CFR_Part_5b__up_to_date_as_of_11-13-2026_.txt: HIPAA Security Rule – outlines required administrative, physical, technical safeguards for protected health info, breach notification timelines (60 days) to HHS and affected individuals.
+
+45_CFR_160_102__up_to_date_as_of_11-13-2026_.txt: HIPAA Privacy Rule – sets standards for use/disclosure of PHI, individual rights to access, amendment, accounting of disclosures; breach notification requirements.
+
+15_USC_6821.txt: FERPA (20 U.S.C. §1232g) protects student education records; requires consent for disclosure except permitted exceptions; does not impose breach notification but requires record of disclosures.
+
+BILLS-119hr8413ih.txt: Proposed federal data breach notification bill – would require entities to notify individuals within 30 days of discovering a breach, specify data types, and provide remediation steps.
+
+38_CFR_Part_75_Subpart_B__up_to_date_as_of_11-13-2026_.txt: GLBA – Safeguards Rule requiring financial institutions to implement written information security program, assess risks, and notify customers of breaches affecting nonpublic personal info.
+
+USCODE-2024-title20-chap31-subchapIII-part4-sec1232g.txt: Restates FERPA statutory text; defines “education records,” parental rights, and conditions for disclosure without consent.
+
+15_USC_6801.txt: Breach Notification Act (29 U.S.C. § 1171) – mandates covered entities to notify affected individuals within 30 days of breach, maintain a breach log, and report to FTC.
+
+FTC_Safeguards_Rule__What_Your_Business_Needs_to_Know___Federal_Trade_Commission.txt: FTC Safeguards Rule – requires reasonable security measures for consumer data, breach response plan, and prompt notification to affected consumers.

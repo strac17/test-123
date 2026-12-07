@@ -37,7 +37,7 @@ list_files_schema = {
     }
 }
 
-write_file_tool = {
+write_file_tool_schema = {
     'type': 'function',
     'function': {
         'name': 'write_file',
@@ -61,7 +61,7 @@ write_file_tool = {
 
 def agent(messages):
     tools = [
-        read_file_tool_schema, list_files_schema
+        read_file_tool_schema, list_files_schema, write_file_tool_schema
     ]
 
     payload = {
@@ -110,14 +110,24 @@ def run_agent(messages):
                 #files = glob.glob(f"{path}/*")
                 output = files
 
-            if function_name == "read_file":
+            elif function_name == "read_file":
                 path = function_arguments["path"]
                 with open(path,"r") as file:
                     file_content = file.read()
                 output = file_content
+
+            elif function_name == "write_file":
+                path = function_arguments["path"]
+                new_file = function_arguments["new_file"]
+                with open(path, "w") as file:
+                    file.write(new_file)
+                output = f"Successfully wrote {len(new_file)} characters to {path}"
+                print(f"wrote file: {path}")
+
             tool_message = {
-                "role": "tool",
-                "content": f"The output of tool {function_name} is: {output}"
+                            "role": "tool",
+                            "content": f"The output of tool {function_name} is: {output}"
+                            
             }
             messages.append(tool_message)
             
@@ -128,43 +138,57 @@ def run_agent(messages):
             }
             messages.append(ai_message)  # inside the else
 
+
+
 messages = [
-    {"role": "user", 
-     "content": """
+{
+        "role": "system",
+        "content": """
         You are a legal research assistant.
 
+        You have access to statutory text files through
+        read_file, list_files, and write_file.
+
+        When given a fact pattern:
+        1. Identify the applicable statute and section.
+        2. Explain why it applies to the facts.
+        3. Identify the organization's legal obligations.
+        4. Explain the required response.
+        5. Identify deadlines, notifications, reporting
+           requirements, and exceptions.
+        6. Cite the filename and specific statutory section.
+           Connect each provision to the facts.
+
+        Do not invent statutory provisions or requirements.
+        Do not cite unnecessary provisions.
+        If the files do not contain enough information,
+        explain what information is missing.
+
+        Keep the analysis to a maximum of three paragraphs.
+
+        For every fact pattern:
+        - Save the complete analysis using write_file.
+        - Create a new .txt file in the current directory.
+        - Use sequential filenames.
+        - Leave a blank line between paragraphs.
+        - Keep lines under approximately 80 characters.
+        - Do not print the analysis in the final response.
+        - Respond only with a one-sentence filename confirmation.
+        """
+    },
+    {
+        "role": "user",
+        "content": """
         First, use list_files to identify the files in the
         breachresponse folder.
 
-        Then use read_file to read each .txt file.
-        Do not attempt to read directories or Python files.
+        Read every .txt file in that folder.
+        Do not read directories or Python files.
 
-        Once you have read the files, provide a concise
-        summary of each statute and its relevant provisions.
-
-        IMPORTANT INSTRUCTIONS FOR FUTURE QUESTIONS:
-
-        When I provide a fact pattern, analyze it using the
-        statutory provisions contained in the files you read.
-
-        For each fact pattern:
-        1. Identify which statute and specific provision applies.
-        2. Explain why the provision applies to the facts.
-        3. Identify the legal obligations or requirements
-           imposed by that provision.
-        4. Explain what response or action is required.
-        5. Identify any deadlines, reporting requirements,
-           notification obligations, or exceptions.
-        6. Cite the filename and specific statutory section
-           supporting your answer.
-
-        Do not invent statutory provisions or requirements.
-        If the files do not contain enough information to
-        answer, explain what information is missing.
-
-        Retain the statutory information for use in all
-        subsequent questions.
-        """}
+        Then provide a summary of each statute and its
+        relevant provisions.
+        """
+    }
 ]
 run_agent(messages)
 
